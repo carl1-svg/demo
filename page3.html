@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <title>Maam Queen</title>
+</head>
+
+<body>
+
+    <!-- Floating Icons -->
+    <div class="floating-icons">
+        <span>📚</span>
+        <span>✏️</span>
+        <span>🎓</span>
+        <span>📝</span>
+        <span>📖</span>
+        <span>🧠</span>
+    </div>
+
+    <div class="container">
+
+        <!-- QUIZ AREA -->
+        <div class="quiz-area">
+            <h2>3. What part of a literature review is illustrated in this example?</h2>
+
+            <div class="question-box">
+                <p>
+                    “Recent studies show that excessive social media use can lead to distraction, procrastination, and
+                    lower academic performance because students lose focus while studying (Keles et al., 2022; Li et
+                    al., 2023). However, other researchers found that when social media is used for academic discussions
+                    and sharing learning materials, it can improve collaboration and student engagement (Alenezi, 2022;
+                    Zhang, 2024).”
+
+                </p>
+            </div>
+
+            <div class="choices">
+                <button class="choice-btn" onclick="checkAnswer(this)">Introduction</button>
+                <button class="choice-btn" onclick="checkAnswer(this)">Body</button>
+                <button class="choice-btn" onclick="checkAnswer(this)">Conclusion</button>
+            </div>
+
+            <!-- Navigation -->
+            <div class="navigation-buttons">
+                <a href="page2.html" class="nav-btn prev-btn">Previous</a>
+                <a href="page4.html" class="nav-btn next-btn">Next Page</a>
+            </div>
+
+        </div>
+
+        <!-- IMAGE AREA -->
+        <div class="image-area">
+            <div id="emojiOverlay" class="emoji-overlay"></div>
+            <img id="girlImage" src="images/lang.png">
+        </div>
+
+    </div>
+
+</body>
+
+</html>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background: linear-gradient(to right, #667eea, #764ba2);
+        margin: 0;
+        padding: 0;
+        overflow-x: hidden;
+    }
+
+    /* Floating Icons */
+    .floating-icons {
+        position: fixed;
+        width: 100%;
+        height: 100%;
+        top: 0;
+        left: 0;
+        pointer-events: none;
+        z-index: 999;
+    }
+
+    .floating-icons span {
+        position: absolute;
+        font-size: 60px;
+        opacity: 0.35;
+        animation: float 12s ease-in-out infinite;
+    }
+
+    .floating-icons span:nth-child(1) {
+        top: 8%;
+        left: 5%;
+    }
+
+    .floating-icons span:nth-child(2) {
+        top: 25%;
+        left: 85%;
+    }
+
+    .floating-icons span:nth-child(3) {
+        top: 70%;
+        left: 10%;
+    }
+
+    .floating-icons span:nth-child(4) {
+        top: 60%;
+        left: 75%;
+    }
+
+    .floating-icons span:nth-child(5) {
+        top: 85%;
+        left: 45%;
+    }
+
+    .floating-icons span:nth-child(6) {
+        top: 15%;
+        left: 55%;
+    }
+
+    @keyframes float {
+        0% {
+            transform: translateY(0px) rotate(0deg);
+        }
+
+        50% {
+            transform: translateY(-40px) rotate(15deg);
+        }
+
+        100% {
+            transform: translateY(0px) rotate(0deg);
+        }
+    }
+
+    /* Container */
+    .container {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        width: 1100px;
+        margin: 60px auto;
+        background: rgba(255, 255, 255, 0.95);
+        padding: 60px;
+        border-radius: 25px;
+        box-shadow: 0 15px 40px rgba(0, 0, 0, 0.25);
+    }
+
+    .quiz-area {
+        width: 55%;
+    }
+
+    .question-box {
+        background: #f3f3f3;
+        padding: 20px;
+        border-radius: 10px;
+        margin-bottom: 20px;
+        font-size: 18px;
+    }
+
+    .choice-btn {
+        padding: 12px 25px;
+        margin: 5px;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        background: #764ba2;
+        color: white;
+        font-size: 16px;
+        transition: 0.3s;
+    }
+
+    .choice-btn:hover {
+        background-color: #5a3d8a;
+        transform: scale(1.05);
+    }
+
+    .choice-btn.correct {
+        background-color: #28a745 !important;
+    }
+
+    .choice-btn.wrong {
+        background-color: #dc3545 !important;
+    }
+
+    /* Navigation */
+    .navigation-buttons {
+        margin-top: 20px;
+        display: flex;
+        justify-content: space-between;
+    }
+
+    .nav-btn {
+        padding: 10px 20px;
+        border-radius: 8px;
+        text-decoration: none;
+        color: white;
+        font-weight: bold;
+        transition: 0.3s;
+    }
+
+    .prev-btn {
+        background-color: #6c757d;
+    }
+
+    .prev-btn:hover {
+        background-color: #5a6268;
+    }
+
+    .next-btn {
+        background-color: #007bff;
+    }
+
+    .next-btn:hover {
+        background-color: #0056b3;
+    }
+
+    /* Image */
+    .image-area {
+        position: relative;
+        width: 45%;
+        text-align: center;
+    }
+
+    .image-area img {
+        width: 400px;
+        height: 400px;
+        object-fit: cover;
+    }
+
+    /* Emoji Overlay */
+    .emoji-overlay {
+        position: absolute;
+        top: -20px;
+        left: 50%;
+        transform: translateX(-50%);
+        font-size: 90px;
+        display: none;
+        z-index: 10;
+        animation: pop 0.4s ease;
+    }
+
+    @keyframes pop {
+        0% {
+            transform: translateX(-50%) scale(0);
+        }
+
+        60% {
+            transform: translateX(-50%) scale(1.3);
+        }
+
+        100% {
+            transform: translateX(-50%) scale(1);
+        }
+    }
+</style>
+
+<script>
+
+    function checkAnswer(selectedBtn) {
+
+        const correctAnswer = "Body";
+        const buttons = document.querySelectorAll(".choice-btn");
+        const girlImage = document.getElementById("girlImage");
+        const emojiOverlay = document.getElementById("emojiOverlay");
+
+        buttons.forEach(btn => {
+            btn.classList.remove("correct", "wrong");
+            btn.disabled = true;
+        });
+
+        if (selectedBtn.innerText === correctAnswer) {
+            selectedBtn.classList.add("correct");
+            girlImage.src = "images/logo.png";
+            emojiOverlay.textContent = "✅";
+        } else {
+            selectedBtn.classList.add("wrong");
+            girlImage.src = "images/huhu.png";
+            emojiOverlay.textContent = "❌";
+
+            buttons.forEach(btn => {
+                if (btn.innerText === correctAnswer) {
+                    btn.classList.add("correct");
+                }
+            });
+        }
+
+        emojiOverlay.style.display = "block";
+    }
+
+    function goNext() {
+        window.location.href = "page4.html";
+    }
+
+    function goPrevious() {
+        window.location.href = "page2.html";
+    }
+
+</script>
